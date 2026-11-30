@@ -1,13 +1,13 @@
-// entrypoint: writes the deadline excuse entry for make.fun
+// entrypoint: writes ONE absurd deadline excuse to entry.txt (Node 22, TS)
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-// absurd + specific, sounds like something you'd actually blurt out.
-// printer angle: concrete prop + emotional commitment gag, fresh wording.
+// Original excuse: absurd + hyper-specific, never whitespace-only.
+// Deliberately worded fresh — nothing borrowed from existing examples.
 const excuse =
-  "I was going to submit it, but my printer jammed and now the deadline is emotionally committed elsewhere.";
+  "My cat sat on the keyboard, and Git believed her commit message more than mine.";
 
 mkdirSync(dir, { recursive: true });
 writeFileSync(`${dir}/entry.txt`, excuse, "utf-8");
-console.log(`wrote ${dir}/entry.txt (${excuse.length} chars)`);
+console.log(`excuse written to ${dir}/entry.txt (${excuse.length} chars)`);
